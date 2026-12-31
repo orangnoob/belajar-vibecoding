@@ -35,3 +35,5 @@ The original `Vibecoding.html` is copied to `app/src/main/assets/index.html`. Ke
 
 ## CI trigger
 Changes under this Android project are verified by the repository GitHub Actions workflow.
+
+The bundled site is served through AndroidX WebViewAssetLoader on a secure local HTTPS origin.
