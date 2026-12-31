@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vibe Academy — belajar membangun perangkat lunak dengan AI. Enam pelajaran terarah, lab prompt interaktif, dan assessment dengan pembahasan.">
+<meta name="theme-color" content="#0f1210">
+<title>Vibe Academy — Belajar Vibe Coding dari Nol</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23caff70'/%3E%3Cpath d='M9 10l6 6-6 6M17 22h7' stroke='%23161f0e' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0f1210; --s1:#171b17; --s2:#1e241c; --s3:#232d1c; --s4:#141814;
+  --line:#2a302a; --line2:#3a443a;
+  --tx:#f2f5f0; --tx2:#b9c3b6; --tx3:#8d978b;
+  --lime:#caff70; --lime-ink:#161f0e; --lime-soft:#d1ff91; --lime-dim:#9dbf64;
+  --lav:#c7b4ff; --cyan:#83e6ff;
+  --ok:#9fd66b; --bad:#e08a8a; --warn:#d9b36a;
+  --f-disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --hdr:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  color:var(--tx); font-family:var(--f-body); font-size:16px; line-height:1.6;
+}
+::selection{background:var(--lime);color:var(--lime-ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--s4)}
+::-webkit-scrollbar-thumb{background:#39423a;border-radius:6px;border:2px solid var(--s4)}
+::-webkit-scrollbar-thumb:hover{background:#5a6b45}
+*{scrollbar-width:thin;scrollbar-color:#39423a var(--s4)}
+:focus-visible{outline:2px solid var(--lime-dim);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx)}
+h1,h2,h3,.disp{font-family:var(--f-disp);letter-spacing:-.02em}
+.mono{font-family:var(--f-mono)}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-sm{width:15px;height:15px}.ic-lg{width:22px;height:22px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(min-width:640px){.wrap{padding:0 32px}}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(15,18,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;min-height:var(--hdr)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-disp);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;padding:4px 2px;border-radius:8px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--lime-ink)}
+.brand em{font-style:normal;color:var(--lime)}
+.hdr-right{display:flex;align-items:center;gap:14px}
+#hdr-progress{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.75rem;color:var(--tx3)}
+#hdr-progress .ic{color:var(--lime-dim)}
+nav{display:flex;gap:4px}
+.tab{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:9px;font-size:.85rem;font-weight:600;color:var(--tx3);transition:color .18s,background .18s}
+.tab .ic{width:16px;height:16px}
+.tab:hover{color:var(--tx)}
+.tab.on{background:var(--s3);color:var(--lime-soft)}
+.nav-short{display:none}
+@media(max-width:760px){
+  nav{width:100%;justify-content:space-between;order:3}
+  .tab{flex:1;justify-content:center;padding:0 6px;font-size:.8rem}
+  .nav-full{display:none}.nav-short{display:inline}
+  #hdr-progress{font-size:.7rem}
+}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-size:.9rem;font-weight:600;transition:transform .15s,background .18s,color .18s,border-color .18s;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--lime);color:var(--lime-ink)}
+.btn-p:hover{background:#d8ff8f;transform:translateY(-1px)}
+.btn-g{border:1px solid var(--line2);color:var(--tx2)}
+.btn-g:hover{color:var(--lime);border-color:var(--lime-dim);background:var(--s2)}
+.btn-ghost{color:var(--tx3);padding:0 10px}
+.btn-ghost:hover{color:var(--lime)}
+.btn-sm{min-height:36px;padding:0 13px;font-size:.8rem;border-radius:8px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.btn[disabled]:hover{background:var(--lime);transform:none}
+.btn-g[disabled]:hover{background:none;color:var(--tx2);border-color:var(--line2)}
+
+/* ============ SHARED ============ */
+main{padding:32px 0 72px;min-height:calc(100vh - 220px)}
+.eb{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.eb .ic{width:14px;height:14px}
+.sec-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-top:8px}
+.sec-sub{color:var(--tx3);font-size:.9rem;margin-top:4px}
+.enter{animation:viewIn .3s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+[data-reveal].in{opacity:1;transform:none}
+.bar{height:6px;border-radius:4px;background:#2c332b;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;border:1px solid #33402c;border-radius:20px;background:#1a2316;padding:clamp(28px,5vw,56px)}
+.hero-copy{position:relative;max-width:600px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:700;line-height:1.05;margin-top:18px}
+.hero h1 span{display:block;color:var(--lime)}
+.hero-p{margin-top:16px;max-width:480px;color:var(--tx2);font-size:clamp(.95rem,1.5vw,1.05rem);line-height:1.7}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.hero-next{font-family:var(--f-mono);font-size:.75rem;color:var(--tx3);margin-top:12px}
+.hero-cmd{display:inline-flex;align-items:center;gap:2px;margin-top:22px;padding:9px 14px;border-left:2px solid var(--lime);background:var(--s4);border-radius:0 8px 8px 0;font-family:var(--f-mono);font-size:.78rem;color:var(--tx2);max-width:100%;overflow-x:auto;white-space:nowrap}
+.caret{display:inline-block;width:7px;height:14px;background:var(--lime);margin-left:5px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:24px;font-family:var(--f-mono);font-size:.74rem;color:var(--tx3)}
+.hero-stats span{display:flex;align-items:center}
+.hero-stats span+span::before{content:"·";margin:0 12px;color:var(--lime-dim)}
+.h-anim{animation:rise .6s ease both}
+.hero-art{position:absolute;right:0;top:0;height:100%;width:46%}
+@media(max-width:900px){.hero-art{display:none}}
+.art-line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.art-caret{animation:blink 1.1s steps(1) infinite}
+
+/* ============ PROGRESS ============ */
+.prog{margin-top:20px;background:var(--s1);border-radius:16px;padding:22px 26px}
+.prog-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.prog-id{display:flex;align-items:center;gap:14px}
+.prog-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--s3);color:var(--lime)}
+.prog h2{font-size:1.02rem;font-weight:600}
+.prog-sub{font-size:.83rem;color:var(--tx3)}
+.prog-pct{font-family:var(--f-disp);font-size:1.5rem;font-weight:700;color:var(--lime)}
+.prog .bar{margin-top:16px;height:8px}
+.prog-actions{display:flex;align-items:center;gap:8px}
+.confirm-txt{font-size:.82rem;color:var(--warn)}
+
+/* ============ BANNER ============ */
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;background:#22301b;border-radius:16px;padding:20px 26px}
+.banner-id{display:flex;align-items:center;gap:14px}
+.banner .ic-lg{color:var(--lime)}
+.banner h2{font-size:1rem;font-weight:600}
+.banner p{font-size:.85rem;color:var(--tx2)}
+
+/* ============ CURRICULUM ============ */
+.curr{margin-top:44px;scroll-margin-top:90px}
+.mods{display:grid;gap:16px;margin-top:22px}
+@media(min-width:900px){.mods{grid-template-columns:repeat(3,1fr)}}
+.mod{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .2s;display:flex;flex-direction:column}
+.mod:hover{border-color:var(--line2)}
+.mod-head{display:flex;align-items:center;justify-content:space-between}
+.mod-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--s2)}
+.mod-lv{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.mod h3{font-size:1.18rem;font-weight:600;margin-top:16px}
+.mod-desc{font-size:.84rem;color:var(--tx3);margin-top:5px;line-height:1.55}
+.mod-lessons{margin-top:14px;flex:1}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;font-size:.88rem;font-weight:500;color:var(--tx2);border-top:1px solid #262c26;transition:color .18s,padding-left .18s}
+.lrow:hover{color:var(--lime);padding-left:5px}
+.lrow-t{flex:1}
+.lrow-min{font-family:var(--f-mono);font-size:.7rem;color:var(--tx3)}
+.lrow .ic{width:16px;height:16px;color:var(--tx3)}
+.lrow.done .ic{color:var(--ok)}
+.lrow.done .lrow-t{color:var(--tx3)}
+.mod-foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.mod-foot .bar{flex:1;height:3px}
+.mod-foot span{font-family:var(--f-mono);font-size:.7rem;color:var(--tx3)}
+
+/* ============ CTA BAND ============ */
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;background:var(--s1);border-radius:16px;padding:22px 26px}
+.band h2{font-size:1.02rem;font-weight:600}
+.band p{font-size:.85rem;color:var(--tx3);margin-top:2px}
+
+/* ============ LESSON ============ */
+.narrow{max-width:780px;margin:0 auto}
+.lesson{margin-top:18px;background:var(--s1);border-radius:20px;padding:clamp(22px,4vw,40px)}
+.lesson-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-family:var(--f-mono);font-size:.74rem;color:var(--tx3)}
+.lesson-meta .done-tag{display:inline-flex;align-items:center;gap:5px;color:var(--ok)}
+.lesson h1{font-size:clamp(1.6rem,4vw,2.25rem);font-weight:700;margin-top:10px;line-height:1.15}
+.lesson-intro{margin-top:16px;color:var(--tx2);font-size:1rem;line-height:1.75}
+.kpoints{margin-top:22px;display:grid;gap:10px}
+.kpoints li{display:flex;gap:11px;list-style:none;font-size:.92rem;color:var(--tx2);line-height:1.6}
+.kpoints .ic{color:var(--lime-dim);margin-top:3px;width:16px;height:16px}
+.ex{margin-top:24px;background:var(--s4);border-radius:12px;overflow:hidden}
+.ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.ex-label{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.ex pre{padding:16px 18px;font-family:var(--f-mono);font-size:.82rem;line-height:1.75;color:#cfe0b8;overflow-x:auto;white-space:pre}
+.practice{margin-top:24px;background:#212c19;border-radius:14px;padding:20px 22px}
+.practice h2{display:flex;align-items:center;gap:9px;font-size:.95rem;font-weight:600;color:var(--lime)}
+.practice p{margin-top:9px;font-size:.92rem;color:var(--tx);line-height:1.7}
+.cp{margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--s1)}
+.cp legend{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);padding:0 0 12px}
+.cp-q{font-weight:600;font-size:.98rem;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border-radius:8px;font-size:.9rem;color:var(--tx2);cursor:pointer;transition:background .15s}
+.opt:hover{background:var(--s2)}
+.opt input{width:16px;height:16px;accent-color:var(--lime);flex:none;cursor:pointer}
+.opt.ok{color:var(--ok)}.opt.bad{color:var(--bad)}
+.opt .ic{width:15px;height:15px;margin-left:auto}
+.cp-feed{margin-top:12px;font-size:.86rem;line-height:1.6;display:flex;gap:9px;align-items:flex-start}
+.cp-feed.good{color:var(--ok)}.cp-feed.warn{color:var(--warn)}
+.cp-feed .ic{margin-top:2px;width:16px;height:16px}
+.cp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.cp-note{font-size:.78rem;color:var(--tx3)}
+.lesson-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.lesson-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.release{margin-top:24px;background:var(--s4);border-radius:14px;padding:20px 22px}
+.release-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.release-head h2{display:flex;align-items:center;gap:9px;font-size:.95rem;font-weight:600;color:var(--lime)}
+#release-count{font-family:var(--f-mono);font-size:.74rem;color:var(--tx3)}
+.release .bar{margin:12px 0 6px;height:4px}
+.rel-opt{display:flex;align-items:center;gap:12px;min-height:42px;font-size:.89rem;color:var(--tx2);cursor:pointer}
+.rel-opt input{width:16px;height:16px;accent-color:var(--lime);cursor:pointer}
+.rel-opt.checked{color:var(--tx3);text-decoration:line-through;text-decoration-color:#4a544a}
+
+/* ============ TEST ============ */
+.test-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.test-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--f-mono);font-size:.75rem;color:var(--tx3)}
+.test-meta span{display:inline-flex;align-items:center;gap:6px}
+.test-meta .ic{width:14px;height:14px;color:var(--lime-dim)}
+#test-timer{color:var(--lime-soft)}
+.q-card{border:0;background:var(--s1);border-radius:14px;padding:20px 22px;margin-top:14px;min-inline-size:auto}
+.q-card legend{font-weight:600;font-size:.96rem;line-height:1.5;padding:0 0 10px}
+.q-feed{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;line-height:1.65;color:var(--tx2)}
+.q-feed strong.good{color:var(--ok)}.q-feed strong.bad{color:var(--bad)}
+.q-feed .btn{margin-top:10px}
+.test-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.results{margin-top:22px;background:var(--s2);border-radius:18px;padding:clamp(22px,4vw,34px)}
+.res-grid{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.ring-wrap{position:relative;width:132px;height:132px;flex:none}
+.ring-wrap svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:#2c332b;stroke-width:9}
+#ring-fg{fill:none;stroke:var(--lime);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .95s cubic-bezier(.22,1,.36,1)}
+.ring-txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-txt b{font-family:var(--f-disp);font-size:2rem;font-weight:700;color:var(--lime);line-height:1}
+.ring-txt span{font-family:var(--f-mono);font-size:.7rem;color:var(--tx3);margin-top:4px}
+.res-info{flex:1;min-width:240px}
+.res-info h2{font-size:1.4rem;font-weight:700}
+.res-info>p{font-size:.9rem;color:var(--tx2);margin-top:6px;line-height:1.6}
+.res-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-family:var(--f-mono);font-size:.74rem;color:var(--tx3)}
+.res-meta .rec{color:var(--lime)}
+.mod-bars{margin-top:18px;display:grid;gap:9px}
+.mbar{display:flex;align-items:center;gap:12px}
+.mbar-l{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);width:86px;flex:none}
+.mbar .bar{flex:1;height:5px}
+.mbar-n{font-family:var(--f-mono);font-size:.74rem;color:var(--tx2);width:32px;text-align:right}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.seg{display:inline-flex;gap:4px;margin-top:26px;background:var(--s4);border-radius:10px;padding:4px}
+.seg button{min-height:34px;padding:0 14px;border-radius:7px;font-size:.8rem;font-weight:600;color:var(--tx3);transition:background .15s,color .15s}
+.seg button.on{background:var(--s3);color:var(--lime-soft)}
+.all-good{margin-top:16px;display:flex;gap:10px;align-items:center;color:var(--ok);font-size:.9rem}
+
+/* ============ LAB ============ */
+.lab-grid{display:grid;gap:18px;margin-top:24px}
+@media(min-width:980px){.lab-grid{grid-template-columns:390px 1fr}.lab-out{position:sticky;top:calc(var(--hdr) + 20px);align-self:start}}
+.lab-panel{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px}
+.lab-group{padding:16px 0;border-top:1px solid var(--line)}
+.lab-group:first-child{border-top:0;padding-top:0}
+.lab-label{display:block;font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--tx3);margin-bottom:9px}
+select,textarea{width:100%;min-height:44px;background:var(--s4);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font-size:.88rem;transition:border-color .18s}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238d978b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+select:hover,textarea:hover{border-color:#4a564a}
+select:focus,textarea:focus{border-color:var(--lime-dim)}
+option{background:var(--s1);color:var(--tx)}
+textarea{resize:vertical;min-height:76px;line-height:1.6}
+input[type=range]{width:100%;accent-color:var(--lime);height:28px;cursor:pointer}
+.range-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+#lab-detail-val{font-family:var(--f-mono);font-size:.74rem;color:var(--lime-soft)}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;cursor:pointer}
+.sw-txt b{display:block;font-size:.88rem;font-weight:500;color:var(--tx2)}
+.sw-txt small{font-size:.74rem;color:var(--tx3)}
+.sw-wrap{position:relative;flex:none;width:40px;height:23px}
+.sw-wrap input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.sw{position:absolute;inset:0;border-radius:12px;background:#2c332b;transition:background .2s;pointer-events:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#9aa398;transition:transform .2s,background .2s}
+.sw-wrap input:checked+.sw{background:#7ea845}
+.sw-wrap input:checked+.sw::after{transform:translateX(17px);background:#eef5e6}
+.sw-wrap input:focus-visible+.sw{outline:2px solid var(--lime-dim);outline-offset:2px}
+.lab-out-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.lab-out-head h2{font-size:1rem;font-weight:600;display:flex;align-items:center;gap:9px}
+.lab-score{display:flex;align-items:baseline;gap:8px}
+#lab-score{font-family:var(--f-disp);font-size:1.4rem;font-weight:700;color:var(--lime)}
+#lab-grade{font-family:var(--f-mono);font-size:.72rem;color:var(--tx3)}
+.lab-out .bar{margin-top:12px}
+#lab-preview{margin-top:16px;background:var(--s4);border-radius:12px;padding:18px;font-family:var(--f-mono);font-size:.8rem;line-height:1.8;color:#cfe0b8;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow-y:auto}
+.lab-checks{margin-top:16px;display:grid;gap:7px}
+.lcheck{display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--tx2)}
+.lcheck .ic{width:15px;height:15px;color:var(--ok)}
+.lcheck.off{color:var(--tx3)}.lcheck.off .ic{color:#5f685e}
+.lab-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* ============ GLOSSARY ============ */
+.gloss-tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.gloss-tools input{flex:1;min-width:220px;min-height:46px;background:var(--s1);border:1px solid var(--line2);border-radius:11px;padding:10px 16px;font-size:.9rem}
+.gloss-tools input:focus{border-color:var(--lime-dim)}
+#gloss-count{font-family:var(--f-mono);font-size:.75rem;color:var(--tx3)}
+.gloss-list{margin-top:10px}
+.g-row{display:grid;grid-template-columns:210px 1fr;gap:6px 22px;padding:18px 4px;border-top:1px solid var(--line)}
+.g-row:first-child{border-top:0}
+.g-term{font-family:var(--f-mono);font-size:.9rem;font-weight:600;color:var(--lime)}
+.g-def{font-size:.89rem;color:var(--tx2);line-height:1.65}
+.g-link{grid-column:2;display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;color:var(--tx3);margin-top:4px;justify-self:start;padding:4px 0;border-radius:6px;transition:color .15s}
+.g-link:hover{color:var(--lime)}
+.g-link .ic{width:13px;height:13px}
+@media(max-width:640px){.g-row{grid-template-columns:1fr}.g-link{grid-column:1}}
+.g-empty{display:flex;align-items:center;gap:10px;padding:28px 4px;color:var(--tx3);font-size:.9rem}
+
+/* ============ FOOTER / TOAST ============ */
+footer{border-top:1px solid var(--line);padding:22px 0 30px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-family:var(--f-mono);font-size:.72rem;color:var(--tx3)}
+.foot-in b{color:var(--lime-dim);font-weight:600;letter-spacing:.12em}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);z-index:100;display:flex;align-items:center;gap:9px;background:#1d2419;border:1px solid #3c5030;border-radius:11px;padding:11px 18px;font-size:.85rem;color:var(--tx);box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;transition:opacity .25s,transform .25s;max-width:92vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast .ic{color:var(--lime);width:16px;height:16px}
+noscript{display:block;padding:40px 20px;text-align:center;color:var(--warn)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .art-line{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (Lucide-style, stroke 1.75) ============ -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14.2 10.4a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-book-marked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/><path d="m10 13-2 2 2 2"/><path d="m14 13 2 2-2 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M21.8 10A10 10 0 1 1 17 3.34"/><path d="m9 11 3 3L22 4"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hdr-in">
+    <button class="brand" data-action="nav" data-view="path" aria-label="Vibe Academy — kembali ke jalur belajar">
+      <span class="brand-mark"><svg class="ic"><use href="#i-terminal"/></svg></span>
+      Vibe&nbsp;<em>Academy</em>
+    </button>
+    <div class="hdr-right">
+      <span id="hdr-progress" title="Pelajaran selesai"></span>
+      <nav aria-label="Navigasi utama">
+        <button class="tab" data-action="nav" data-view="path" data-tab="path"><svg class="ic"><use href="#i-book-open"/></svg><span class="nav-full">Jalur Belajar</span><span class="nav-short">Jalur</span></button>
+        <button class="tab" data-action="nav" data-view="test" data-tab="test"><svg class="ic"><use href="#i-gauge"/></svg><span class="nav-full">Assessment</span><span class="nav-short">Tes</span></button>
+        <button class="tab" data-action="nav" data-view="lab" data-tab="lab"><svg class="ic"><use href="#i-flask"/></svg><span class="nav-full">Lab Prompt</span><span class="nav-short">Lab</span></button>
+        <button class="tab" data-action="nav" data-view="gloss" data-tab="gloss"><svg class="ic"><use href="#i-book-marked"/></svg><span class="nav-full">Glosarium</span><span class="nav-short">Istilah</span></button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap"></main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b>VIBE ACADEMY</b> — belajar membangun dengan AI</span>
+    <span>6 pelajaran · 12 soal · 1 lab prompt</span>
+    <span>Progres disimpan lokal di peramban ini</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Vibe Academy membutuhkan JavaScript untuk menjalankan pelajaran, lab, dan assessment.</noscript>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+const MODULES = [
+  { level:"Pemula", title:"Fondasi Vibe Coding", desc:"Dari percakapan pertama menjadi prompt yang bisa dieksekusi.", icon:"terminal", color:"#caff70", lessons:[
+    { t:"Kenalan dengan vibe coding", min:3, cp:0,
+      intro:"Vibe coding adalah cara membangun perangkat lunak melalui percakapan dengan AI. Kamu menjelaskan kebutuhan, membaca hasil, dan tetap bertanggung jawab atas perilaku aplikasi. AI mempercepat penulisan kode — keputusan produk dan verifikasi tetap di tanganmu.",
+      points:["Peranmu: penulis kebutuhan, pembaca hasil, dan penguji perilaku.","AI menulis cepat, tetapi tidak tahu konteks pengguna dan bisnismu.","Setiap keluaran AI wajib dibaca dan diuji sebelum dipakai."],
+      ex:{label:"Contoh prompt", code:"Buat halaman daftar tugas dengan satu kolom input dan tombol Tambah.\nSaat kolom kosong, tombol nonaktif dan muncul pesan \"Tulis tugas dulu\".\nGunakan satu file HTML tanpa dependensi eksternal."},
+      practice:"Minta AI membuat halaman daftar tugas dengan satu tombol tambah. Jelaskan apa yang harus terjadi saat kolom kosong, lalu bandingkan hasilnya dengan kriteria yang kamu tulis.",
+      hint:"Ingat: AI menulis cepat, tetapi siapa yang menanggung perilaku aplikasi?" },
+    { t:"Menulis prompt yang jelas", min:4, cp:1,
+      intro:"Prompt yang baik menyebutkan tujuan, konteks, batasan, dan kriteria selesai. Empat bagian ini membuat AI berhenti menebak. Pecah permintaan besar menjadi langkah kecil yang masing-masing bisa diuji.",
+      points:["Tujuan: apa yang dibangun, untuk siapa.","Konteks: platform, pengguna, dan situasi pakai.","Batasan: teknologi, ukuran, dan hal yang dilarang.","Kriteria selesai: kondisi terukur yang menandai pekerjaan tuntas."],
+      ex:{label:"Contoh prompt", code:"Tujuan: daftar tugas harian.\nKonteks: dipakai di ponsel, satu tangan, oleh pelajar.\nBatasan: tanpa library, maksimal 200 baris.\nSelesai jika: tambah, hapus, dan keadaan kosong berperilaku benar."},
+      practice:"Tulis prompt untuk daftar tugas yang mencakup keadaan kosong dan perilaku tombol hapus. Uji prompt-mu di Lab Prompt, lalu perbaiki bagian yang masih ambigu.",
+      hint:"Cari bagian prompt yang mendefinisikan 'selesai' secara terukur." }
+  ]},
+  { level:"Menengah", title:"Bangun & Iterasi", desc:"Kelola data antarmuka dan perbaiki bug dengan bukti, bukan tebakan.", icon:"layers", color:"#c7b4ff", lessons:[
+    { t:"Mengelola state antarmuka", min:4, cp:4,
+      intro:"State adalah data yang berubah saat pengguna berinteraksi. Simpan satu sumber kebenaran — daftar tugas — lalu hitung nilai turunan seperti jumlah dan filter dari daftar yang sama agar tampilan selalu konsisten.",
+      points:["Satu sumber kebenaran: simpan data di satu tempat.","Nilai turunan (jumlah, filter) dihitung, bukan disimpan ganda.","State ganda yang tidak sinkron adalah sumber bug tampilan."],
+      ex:{label:"Contoh kode", code:"const tasks = [{ id: 1, text: 'Tulis prompt', done: false }]\n\n// turunan dihitung dari sumber yang sama\nconst total = tasks.length\nconst sisa  = tasks.filter(t => !t.done).length"},
+      practice:"Tambahkan filter tugas selesai dan pastikan jumlahnya berubah setelah tugas dihapus. Periksa: apakah jumlah dihitung dari daftar yang sama, atau disimpan terpisah?",
+      hint:"Pikirkan satu sumber kebenaran untuk semua tampilan." },
+    { t:"Debug dengan bukti", min:4, cp:5,
+      intro:"Debugging yang baik berbasis bukti: catat langkah yang memunculkan masalah, bandingkan hasil aktual dengan harapan, ubah satu hal, lalu uji ulang. Tanpa langkah reproduksi, perbaikan hanyalah tebakan.",
+      points:["Tulis langkah reproduksi yang konsisten memunculkan bug.","Catat harapan vs hasil aktual secara terpisah.","Ubah satu hal saja, lalu uji ulang skenario yang sama.","Simpan catatan bug — pola yang berulang akan terlihat."],
+      ex:{label:"Laporan bug", code:"Langkah : tambah tugas dengan kolom kosong\nHarapan : tombol nonaktif / pesan muncul\nAktual  : tugas kosong masuk ke daftar\nDugaan  : validasi hanya memeriksa spasi, bukan string kosong"},
+      practice:"Coba menambah tugas kosong pada aplikasi buatanmu. Tulis laporan bug berisi langkah, harapan, dan hasil aktual — lalu perbaiki satu hal dan uji ulang.",
+      hint:"Bukti dulu, perubahan kemudian." }
+  ]},
+  { level:"Mahir", title:"Siap Produksi", desc:"Uji, review, dan rilis dengan checklist yang disiplin.", icon:"rocket", color:"#83e6ff", lessons:[
+    { t:"Uji alur utama", min:5, cp:8,
+      intro:"Uji perilaku yang terlihat pengguna: alur normal, masukan kosong, dan keadaan gagal. Lakukan pengujian ulang setelah setiap perubahan agar perbaikan baru tidak merusak alur lama — inilah regresi.",
+      points:["Tiga lapis uji: alur normal, kasus batas, keadaan gagal.","Kasus batas: input kosong, sangat panjang, atau ganda.","Uji ulang setelah perubahan untuk menangkap regresi."],
+      ex:{label:"Rencana uji", code:"1. Tambah 'Belajar prompt'      -> muncul di daftar\n2. Tambah saat kolom kosong     -> ditolak, pesan tampil\n3. Tandai selesai               -> filter 'aktif' menyembunyikan\n4. Hapus satu-satunya tugas     -> keadaan kosong tampil\n5. Muat ulang halaman           -> data sesuai penyimpanan"},
+      practice:"Buat daftar skenario untuk menambah, menandai selesai, dan menghapus tugas. Jalankan semuanya, lalu ulangi setelah mengubah satu fitur.",
+      hint:"Bug paling sering muncul di luar alur normal." },
+    { t:"Review sebelum rilis", min:5, cp:9,
+      intro:"Sebelum rilis, tinjau perubahan, jalankan build dan pengujian, serta pastikan konfigurasi sensitif tidak masuk ke bundel browser. Rilis yang sehat adalah checklist yang dijalankan, bukan perasaan yakin.",
+      points:["Review diff: pahami setiap baris yang berubah.","Build dan pengujian wajib lulus sebelum rilis.","Kredensial hanya hidup di lingkungan server.","Periksa navigasi keyboard dan tampilan layar kecil."],
+      ex:{label:"Contoh konfigurasi", code:"# .env — hanya di server, jangan di-commit\nAPI_KEY=rahasia-server\n\n# frontend memanggil endpoint sendiri, bukan API pihak ketiga\nfetch('/api/tasks')   // kunci tetap di server"},
+      practice:"Tulis checklist rilis untuk aplikasi daftar tugas, termasuk navigasi keyboard dan uji pada layar kecil. Gunakan checklist interaktif di bawah sebagai mulai.",
+      hint:"Apa yang bisa dilihat siapa pun di dalam bundel browser?" }
+  ]}
+];
+
+const QUESTIONS = [
+  { m:0,l:0, q:"Siapa yang memeriksa hasil kode AI?", o:["Pengembang","AI saja","Tidak perlu diperiksa"],
+    why:"AI bisa menghasilkan kode yang tampak benar tetapi salah perilaku. Pengembang tetap bertanggung jawab membaca dan menguji setiap keluaran." },
+  { m:0,l:1, q:"Apa yang membantu AI memahami kapan tugas selesai?", o:["Kriteria penerimaan","Nama file acak","Prompt tanpa konteks"],
+    why:"Kriteria penerimaan memberi AI definisi 'selesai' yang terukur, sehingga hasil bisa diverifikasi tanpa menebak." },
+  { m:0,l:1, q:"Prompt seperti apa yang paling mungkin menghasilkan fitur yang benar?", o:["Tujuan, konteks, batasan, dan kriteria selesai yang eksplisit","Satu kalimat pendek tanpa konteks","Seluruh kodebase ditempel tanpa instruksi"],
+    why:"Empat bagian itu membuat AI berhenti menebak. Prompt satu kalimat memaksa AI mengarang asumsi sendiri." },
+  { m:0,l:1, q:"Permintaanmu besar: 'buat aplikasi lengkap'. Langkah terbaik?", o:["Pecah menjadi langkah kecil yang masing-masing bisa diuji","Minta semuanya sekaligus agar cepat","Biarkan AI menentukan prioritas sendiri"],
+    why:"Langkah kecil yang bisa diuji mempersempit ruang kesalahan dan memudahkan debugging saat ada yang meleset." },
+  { m:1,l:0, q:"Dari mana jumlah tugas sebaiknya dihitung?", o:["Daftar tugas yang sama","Angka tetap","State terpisah tanpa sinkronisasi"],
+    why:"Menghitung turunan dari satu daftar yang sama menjamin jumlah, filter, dan daftar tidak pernah saling bertentangan." },
+  { m:1,l:1, q:"Apa langkah awal debugging yang baik?", o:["Catat cara memunculkan masalah","Ubah semuanya sekaligus","Abaikan hasil aktual"],
+    why:"Tanpa langkah reproduksi yang konsisten, kamu tidak bisa membuktikan bahwa perbaikan benar-benar memperbaiki." },
+  { m:1,l:1, q:"Setelah mengubah satu hal saat debugging, apa langkah berikutnya?", o:["Uji ulang skenario yang sama","Ubah beberapa hal lagi sekaligus","Langsung rilis karena sudah diubah"],
+    why:"Mengubah satu variabel lalu menguji ulang skenario yang sama mengisolasi penyebab; banyak perubahan sekaligus mengaburkan bukti." },
+  { m:1,l:0, q:"Filter 'selesai' bekerja, tetapi jumlah tugas tidak ikut berubah. Penyebab paling mungkin?", o:["Jumlah disimpan sebagai state terpisah yang tidak sinkron","Warna teks kurang kontras","Judul aplikasi terlalu panjang"],
+    why:"Jumlah yang disimpan terpisah tidak ikut berubah saat daftar berubah — gejala klasik state yang tidak sinkron." },
+  { m:2,l:0, q:"Apa yang perlu diuji selain alur normal?", o:["Kasus batas dan kegagalan","Warna saja","Nama variabel saja"],
+    why:"Kasus batas dan kegagalan justru tempat bug bersembunyi; menguji alur normal saja memberi rasa aman palsu." },
+  { m:2,l:1, q:"Di mana kredensial privat boleh disimpan?", o:["Di lingkungan server","Di kode frontend","Di repositori publik"],
+    why:"Bundel frontend bersifat publik. Kredensial hanya boleh hidup di lingkungan server yang tidak dikirim ke browser." },
+  { m:2,l:0, q:"Mengapa alur yang sudah benar perlu diuji ulang setelah perubahan?", o:["Untuk menangkap regresi pada fitur lama","Agar berkas kode bertambah besar","Tidak perlu jika perubahannya kecil"],
+    why:"Regresi muncul diam-diam; uji ulang setelah perubahan adalah satu-satunya cara menangkapnya sebelum pengguna." },
+  { m:2,l:1, q:"Checklist rilis yang sehat mencakup…", o:["Build lulus, uji alur utama, navigasi keyboard, layar kecil","Hanya memeriksa warna tombol","Hanya mengganti nama variabel"],
+    why:"Rilis sehat memeriksa build, alur utama, keyboard, dan layar kecil — bukan sekadar tampilan." }
+];
+
+const GLOSSARY = [
+  { t:"Vibe coding", d:"Membangun perangkat lunak lewat percakapan dengan AI; pengembang tetap memegang keputusan produk dan verifikasi hasil.", m:0,l:0 },
+  { t:"Prompt", d:"Instruksi tertulis untuk AI. Prompt yang kuat memuat tujuan, konteks, batasan, dan kriteria selesai.", m:0,l:1 },
+  { t:"Konteks", d:"Informasi latar — pengguna, platform, situasi pakai — yang membuat jawaban AI relevan dengan kebutuhan nyata.", m:0,l:1 },
+  { t:"Kriteria penerimaan", d:"Daftar kondisi terukur yang menandai pekerjaan selesai; dasar untuk memverifikasi hasil AI.", m:0,l:1 },
+  { t:"State", d:"Data yang berubah seiring interaksi pengguna dan menentukan apa yang ditampilkan antarmuka.", m:1,l:0 },
+  { t:"Sumber kebenaran tunggal", d:"Satu tempat menyimpan data; nilai lain seperti jumlah dan filter dihitung sebagai turunannya.", m:1,l:0 },
+  { t:"Sinkronisasi state", d:"Kondisi saat semua bagian tampilan membaca data yang sama dan ikut berubah bersama saat data berubah.", m:1,l:0 },
+  { t:"Debugging", d:"Proses menemukan dan memperbaiki penyebab masalah berdasarkan bukti, bukan tebakan.", m:1,l:1 },
+  { t:"Langkah reproduksi", d:"Urutan tindakan yang konsisten memunculkan bug; syarat wajib sebelum memperbaiki apa pun.", m:1,l:1 },
+  { t:"Regresi", d:"Kerusakan pada fitur yang sebelumnya benar, muncul setelah perubahan baru dilakukan.", m:2,l:0 },
+  { t:"Kasus batas", d:"Situasi ekstrem seperti input kosong, teks sangat panjang, atau klik ganda — tempat bug sering bersembunyi.", m:2,l:0 },
+  { t:"Build", d:"Proses mengemas kode menjadi berkas siap jalan. Build yang gagal memblokir rilis.", m:2,l:1 },
+  { t:"Bundel", d:"Berkas hasil build yang dikirim ke browser. Isinya publik — jangan pernah menaruh rahasia di sana.", m:2,l:1 },
+  { t:"Kredensial", d:"Kunci API dan secret lain. Simpan di lingkungan server, bukan di frontend atau repositori publik.", m:2,l:1 },
+  { t:"Aksesibilitas keyboard", d:"Semua kontrol bisa dijangkau dan dioperasikan tanpa mouse; bagian wajib dari checklist rilis.", m:2,l:1 }
+];
+
+const RELEASE_ITEMS = ["Build lulus tanpa error","Alur utama diuji ulang","Tidak ada kredensial di bundel","Navigasi keyboard berfungsi","Tampilan layar kecil diperiksa","Keadaan kosong dan gagal ditangani"];
+
+const GOALS = {
+  todo:{name:"Daftar tugas", core:"kolom input, tombol tambah, daftar tugas, dan tombol hapus per baris", edge:"input kosong dan teks tugas sangat panjang"},
+  notes:{name:"Catatan cepat", core:"textarea, autosave ke localStorage, dan daftar catatan berjudul", edge:"catatan kosong dan penyimpanan penuh"},
+  pomodoro:{name:"Timer pomodoro", core:"tombol mulai, jeda, reset, durasi 25 menit, dan indikator sisa waktu", edge:"tab tidak aktif dan pergantian sesi kerja-istirahat"},
+  quiz:{name:"Kuis pilihan ganda", core:"satu soal per layar, umpan balik benar-salah, dan skor akhir", edge:"menjawab dua kali dan transisi soal terakhir"},
+  converter:{name:"Konverter satuan", core:"input angka, pilihan satuan asal dan tujuan, serta hasil yang diperbarui langsung", edge:"angka negatif, nol, dan input bukan angka"}
+};
+const PLATFORMS = ["web mobile-first","dashboard desktop","satu file HTML tanpa dependensi","komponen React tunggal"];
+const TONES = {
+  langsung:"Kerjakan tepat sesuai spesifikasi berikut.",
+  kolaboratif:"Mari bangun ini bersama; tanyakan jika ada bagian yang ambigu.",
+  ketat:"Ikuti spesifikasi ini secara ketat; jangan menambah fitur di luar daftar."
+};
+const DETAIL_LABELS = ["Ringkas","Cukup","Standar","Rinci","Sangat rinci"];
+const LAB_DEFAULT = { goal:"todo", platform:PLATFORMS[0], detail:3, tone:"langsung", edge:true, accept:true, tech:false, plan:false, extra:"" };
+
+/* ================= STATE ================= */
+const LS_KEY = "vibe-academy-v1";
+function loadAll(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; } }
+const P = loadAll();
+const S = {
+  view:"path", m:0, l:0,
+  done: Array.isArray(P.done)?P.done:[],
+  cp: P.cp||{}, cpSel:{}, cpTried:{},
+  release: Array.isArray(P.release)?P.release:[],
+  answers:{}, submitted:false, attempt:0, startedAt:null, elapsed:0, filter:"all", result:null,
+  best: P.best||null,
+  lab: Object.assign({}, LAB_DEFAULT, P.lab||{}),
+  gq:"", confirmReset:false
+};
+function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({done:S.done, cp:S.cp, release:S.release, best:S.best, lab:S.lab})); }catch(e){} }
+
+const FLAT = MODULES.flatMap((m,i)=>m.lessons.map((l,j)=>({m:i,l:j,key:i+"-"+j,t:l.t})));
+const TOTAL_LESSONS = FLAT.length, TOTAL_Q = QUESTIONS.length;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ic = (n,c="")=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const key = ()=>S.m+"-"+S.l;
+const nextUndone = ()=>FLAT.find(f=>!S.done.includes(f.key));
+const fmtTime = ms=>{ const s=Math.max(0,Math.round(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+
+let io=null, timerId=null, rafId=null, toastId=null;
+
+/* ================= TOAST / SCROLL ================= */
+function toast(msg, icon="check"){
+  const t=$("#toast"); clearTimeout(toastId);
+  t.innerHTML = ic(icon)+`<span>${esc(msg)}</span>`; t.hidden=false;
+  requestAnimationFrame(()=>t.classList.add("show"));
+  toastId=setTimeout(()=>{ t.classList.remove("show"); setTimeout(()=>t.hidden=true,260); },2400);
+}
+function scrollTop(){ const h=document.documentElement, old=h.style.scrollBehavior; h.style.scrollBehavior="auto"; window.scrollTo(0,0); h.style.scrollBehavior=old; }
+
+/* ================= RENDER ================= */
+function render(preserveScroll){
+  const y=window.scrollY;
+  if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
+  if(io){ io.disconnect(); io=null; }
+  if(timerId && (S.view!=="test" || S.submitted)){ clearInterval(timerId); timerId=null; }
+
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on = b.dataset.tab===(S.view==="lesson"?"path":S.view);
+    b.classList.toggle("on",on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  $("#hdr-progress").innerHTML = ic("check","ic-sm")+`<span>${S.done.length}/${TOTAL_LESSONS}</span>`;
+
+  const main=$("#main");
+  main.innerHTML = S.view==="path"?viewPath() : S.view==="lesson"?viewLesson() : S.view==="test"?viewTest() : S.view==="lab"?viewLab() : viewGloss();
+  main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
+
+  if(S.view==="path") initReveal();
+  if(S.view==="lab") updateLab();
+  if(S.view==="test"){ if(S.submitted) animateResults(); else { updateTestMeta(); if(S.startedAt) startTimer(); } }
+  if(S.view==="gloss") renderGlossList();
+
+  if(preserveScroll){ const h=document.documentElement, old=h.style.scrollBehavior; h.style.scrollBehavior="auto"; window.scrollTo(0,y); h.style.scrollBehavior=old; }
+  else scrollTop();
+}
+function initReveal(){
+  const els=document.querySelectorAll("[data-reveal]");
+  if(reduced || !("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("in")); return; }
+  io=new IntersectionObserver(entries=>entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+
+/* ================= VIEW: PATH ================= */
+function viewPath(){
+  const pct=Math.round(S.done.length/TOTAL_LESSONS*100);
+  const next=nextUndone();
+  const ctaLabel = S.done.length===0?"Mulai belajar": next?"Lanjut belajar":"Mulai assessment";
+  const allDone = S.done.length===TOTAL_LESSONS;
+  return `
+  <section class="hero">
+    <svg class="hero-art" aria-hidden="true" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice">
+      <defs><pattern id="hg" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#3d4f33" stroke-opacity=".45"/></pattern></defs>
+      <rect width="420" height="300" fill="url(#hg)"/>
+      <g transform="rotate(-10 210 150)">
+        <rect x="110" y="58" width="232" height="158" rx="14" fill="none" stroke="#2c3626" stroke-width="1.5"/>
+        <rect x="96" y="70" width="232" height="158" rx="14" fill="#141a12" stroke="#6f8f4a" stroke-width="1.5"/>
+        <path d="M96 106h232" stroke="#3a4a2e" stroke-width="1.5"/>
+        <circle cx="116" cy="88" r="4" fill="#caff70"/><circle cx="130" cy="88" r="4" fill="#7d9a52"/><circle cx="144" cy="88" r="4" fill="#46543c"/>
+        <text x="162" y="92" font-family="JetBrains Mono,monospace" font-size="10" fill="#8d978b">prompt.md</text>
+        <path class="art-line" pathLength="1" style="animation-delay:.3s" d="M116 128h120" stroke="#5c6f4a" stroke-width="5" stroke-linecap="round"/>
+        <path class="art-line" pathLength="1" style="animation-delay:.55s" d="M116 148h150" stroke="#caff70" stroke-width="5" stroke-linecap="round"/>
+        <path class="art-line" pathLength="1" style="animation-delay:.8s" d="M136 168h90" stroke="#5c6f4a" stroke-width="5" stroke-linecap="round"/>
+        <path class="art-line" pathLength="1" style="animation-delay:1.05s" d="M136 188h130" stroke="#a5c96b" stroke-width="5" stroke-linecap="round"/>
+        <rect class="art-caret" x="274" y="181" width="8" height="13" fill="#caff70"/>
+      </g>
+      <path d="M352 44v26m-13-13h26M70 210v18m-9-9h18" stroke="#caff70" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="360" cy="232" r="4" fill="#caff70"/>
+      <g><rect x="52" y="238" width="126" height="30" rx="8" fill="#1b2417" stroke="#3c5030"/>
+      <path d="m64 253 4 4 8-9" fill="none" stroke="#caff70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="84" y="257" font-family="JetBrains Mono,monospace" font-size="10" fill="#b9c3b6">build lulus</text></g>
+    </svg>
+    <div class="hero-copy">
+      <p class="eb h-anim" style="animation-delay:.05s">${ic("zap")} BELAJAR MEMBANGUN DENGAN AI</p>
+      <h1 class="h-anim" style="animation-delay:.12s">Belajar Vibe Coding <span>dari Nol.</span></h1>
+      <p class="hero-p h-anim" style="animation-delay:.2s">Ubah ide menjadi aplikasi lewat percakapan dengan AI. Enam pelajaran terarah, lab prompt interaktif, dan assessment dua belas soal dengan pembahasan.</p>
+      <div class="hero-cta h-anim" style="animation-delay:.28s">
+        <button class="btn btn-p" data-action="start-next">${ctaLabel} ${ic("arrow-right","ic-sm")}</button>
+        <button class="btn btn-g" data-action="scroll-curr">Lihat kurikulum</button>
+      </div>
+      ${next && S.done.length>0 ? `<p class="hero-next h-anim" style="animation-delay:.32s">Berikutnya: ${esc(next.t)}</p>`:""}
+      <div class="h-anim" style="animation-delay:.36s"><span class="hero-cmd">$ vibe "buat daftar tugas — tangani kolom kosong"<span class="caret"></span></span></div>
+      <div class="hero-stats h-anim" style="animation-delay:.42s"><span>6 pelajaran</span><span>12 soal</span><span>1 lab prompt</span><span>±25 menit</span></div>
+    </div>
+  </section>
+
+  <section class="prog" data-reveal>
+    <div class="prog-top">
+      <div class="prog-id">
+        <span class="prog-ic">${ic("circle-dot","ic-lg")}</span>
+        <div><h2>Progres belajarmu</h2>
+        ${S.confirmReset
+          ? `<span class="confirm-txt">H semua progres pelajaran?</span>`
+          : `<p class="prog-sub">${S.done.length} dari ${TOTAL_LESSONS} pelajaran selesai · tersimpan di perangkat ini</p>`}
+        </div>
+      </div>
+      <div class="prog-actions">
+        ${S.confirmReset
+          ? `<button class="btn btn-g btn-sm" data-action="reset-confirm">Ya, reset</button><button class="btn btn-ghost btn-sm" data-action="reset-cancel">Batal</button>`
+          : `<strong class="prog-pct">${pct}%</strong>${S.done.length>0?`<button class="btn btn-ghost btn-sm" data-action="reset-progress" title="Reset progres">${ic("rotate","ic-sm")}</button>`:""}`}
+      </div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Progres belajar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+  </section>
+
+  ${allDone?`
+  <section class="banner" data-reveal>
+    <div class="banner-id">${ic("award","ic-lg")}<div><h2>Jalur belajar selesai.</h2><p>Enam pelajaran tuntas. Kunci pemahamanmu dengan assessment.</p></div></div>
+    <button class="btn btn-p btn-sm" data-action="nav" data-view="test">Mulai assessment ${ic("arrow-right","ic-sm")}</button>
+  </section>`:""}
+
+  <section class="curr" id="kurikulum" data-reveal>
+    <p class="eb">01 / KURIKULUM</p>
+    <h2 class="sec-title">Jalur Belajar</h2>
+    <p class="sec-sub">Tiga modul berurutan — dari prompt pertama hingga checklist rilis.</p>
+    <div class="mods">
+      ${MODULES.map((m,i)=>{
+        const n=m.lessons.filter((_,j)=>S.done.includes(i+"-"+j)).length;
+        return `
+        <article class="mod">
+          <div class="mod-head">
+            <span class="mod-ic" style="color:${m.color}">${ic(m.icon,"ic-lg")}</span>
+            <span class="mod-lv" style="color:${m.color}">${m.level}</span>
+          </div>
+          <h3>${m.title}</h3>
+          <p class="mod-desc">${m.desc}</p>
+          <div class="mod-lessons">
+            ${m.lessons.map((l,j)=>{
+              const d=S.done.includes(i+"-"+j);
+              return `<button class="lrow ${d?"done":""}" data-action="open-lesson" data-m="${i}" data-l="${j}">
+                <span class="lrow-t">${l.t}</span><span class="lrow-min">${l.min} mnt</span>${ic(d?"check":"arrow-right")}
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="mod-foot"><div class="bar"><i style="width:${n/2*100}%"></i></div><span>${n}/2</span></div>
+        </article>`;
+      }).join("")}
+    </div>
+  </section>
+
+  <section class="band" data-reveal>
+    <div><h2>Siap menguji pemahamanmu?</h2><p>12 soal pilihan ganda dengan skor, waktu, dan pembahasan per soal.</p></div>
+    <button class="btn btn-p" data-action="nav" data-view="test">Buka assessment ${ic("arrow-right","ic-sm")}</button>
+  </section>`;
+}
+
+/* ================= VIEW: LESSON ================= */
+function viewLesson(){
+  const mod=MODULES[S.m], les=mod.lessons[S.l], k=key(), q=QUESTIONS[les.cp];
+  const passed=!!S.cp[k], isDone=S.done.includes(k), sel=S.cpSel[k], tried=S.cpTried[k];
+  const flatIdx=S.m*2+S.l, prev=FLAT[flatIdx-1], next=FLAT[flatIdx+1];
+  const opts=[0,1,2].map(j=>q.o[(j+flatIdx)%3]);
+  const canComplete = passed || isDone;
+  return `
+  <div class="narrow">
+    <button class="btn btn-ghost" data-action="nav" data-view="path">${ic("arrow-left","ic-sm")} Jalur belajar</button>
+    <article class="lesson">
+      <p class="eb" style="color:${mod.color}">${ic(mod.icon)} ${mod.level} / PELAJARAN ${S.l+1} DARI 2</p>
+      <h1>${les.t}</h1>
+      <div class="lesson-meta">
+        <span style="display:inline-flex;align-items:center;gap:6px">${ic("clock","ic-sm")} ±${les.min} menit baca</span>
+        ${isDone?`<span class="done-tag">${ic("check","ic-sm")} selesai</span>`:""}
+      </div>
+      <p class="lesson-intro">${les.intro}</p>
+      <ul class="kpoints">${les.points.map(p=>`<li>${ic("check")}<span>${p}</span></li>`).join("")}</ul>
+      <div class="ex">
+        <div class="ex-head"><span class="ex-label">${ic("file-code","ic-sm")} ${les.ex.label}</span>
+          <button class="btn btn-ghost btn-sm" data-action="copy" data-copy="example">${ic("copy","ic-sm")} Salin</button></div>
+        <pre>${esc(les.ex.code)}</pre>
+      </div>
+      <div class="practice"><h2>${ic("pen")} Latihan praktik</h2><p>${les.practice}</p></div>
+
+      ${S.m===2&&S.l===1?`
+      <div class="release">
+        <div class="release-head"><h2>${ic("list-checks")} Checklist rilis</h2><span id="release-count">${S.release.length}/${RELEASE_ITEMS.length} siap</span></div>
+        <div class="bar"><i id="release-bar" style="width:${S.release.length/RELEASE_ITEMS.length*100}%"></i></div>
+        ${RELEASE_ITEMS.map((r,i)=>`<label class="rel-opt ${S.release.includes(i)?"checked":""}"><input type="checkbox" data-release="${i}" ${S.release.includes(i)?"checked":""}> ${r}</label>`).join("")}
+      </div>`:""}
+
+      <fieldset class="cp">
+        <legend>${ic("target","ic-sm")} Checkpoint</legend>
+        <p class="cp-q">${q.q}</p>
+        ${passed
+          ? `<div class="cp-feed good">${ic("check-circle")}<span>Checkpoint lulus. Jawaban: <strong>${esc(q.o[0])}</strong>. ${q.why}</span></div>`
+          : `${opts.map(o=>`<label class="opt"><input type="radio" name="cp" value="${esc(o)}" ${sel===o?"checked":""}> ${esc(o)}</label>`).join("")}
+             ${tried?`<div class="cp-feed warn">${ic("alert")}<span>Belum tepat. ${les.hint}</span></div>`:""}
+             <div class="cp-actions"><button class="btn btn-g btn-sm" id="cp-check" data-action="cp-check" ${sel?"":"disabled"}>Periksa jawaban</button></div>`}
+      </fieldset>
+
+      <div class="lesson-cta">
+        <button class="btn btn-p" data-action="complete-lesson" ${canComplete?"":"disabled"}>
+          ${isDone?"Lanjut":"Tandai selesai & lanjut"} ${ic("arrow-right","ic-sm")}
+        </button>
+        ${canComplete?"":`<span class="cp-note">Jawab checkpoint dengan benar untuk menyelesaikan pelajaran.</span>`}
+      </div>
+
+      <div class="lesson-nav">
+        ${prev?`<button class="btn btn-ghost btn-sm" data-action="open-lesson" data-m="${prev.m}" data-l="${prev.l}">${ic("arrow-left","ic-sm")} ${prev.t}</button>`:`<span></span>`}
+        ${next?`<button class="btn btn-ghost btn-sm" data-action="open-lesson" data-m="${next.m}" data-l="${next.l}">${next.t} ${ic("arrow-right","ic-sm")}</button>`
+              :`<button class="btn btn-ghost btn-sm" data-action="nav" data-view="test">Buka assessment ${ic("arrow-right","ic-sm")}</button>`}
+      </div>
+    </article>
+  </div>`;
+}
+
+/* ================= VIEW: TEST ================= */
+function testOptions(i){ const q=QUESTIONS[i]; return [0,1,2].map(j=>q.o[(j+i+S.attempt)%3]); }
+function viewTest(){
+  const answered=Object.keys(S.answers).length;
+  const bestTxt=S.best?`<span>${ic("award")} Terbaik: ${S.best.s}/${TOTAL_Q}</span>`:"";
+  if(!S.submitted){
+    return `
+    <div class="narrow">
+      <div class="test-head">
+        <div><p class="eb">02 / EVALUASI</p><h1 class="sec-title">Assessment Vibe Coding</h1>
+        <p class="sec-sub">Dua belas soal dari ketiga modul. Jawab semuanya, lalu lihat skor, waktu, dan pembahasan per soal.</p></div>
+      </div>
+      <div class="test-meta"><span>${ic("list-checks")} 12 soal</span><span>${ic("clock")} ±6 menit</span>${bestTxt}<span>${ic("clock")} Waktu berjalan: <b id="test-timer" class="mono">00:00</b></span></div>
+      <form id="test-form" novalidate>
+        ${QUESTIONS.map((q,i)=>`
+        <fieldset class="q-card">
+          <legend>${i+1}. ${q.q}</legend>
+          ${testOptions(i).map(o=>`<label class="opt"><input type="radio" name="q${i}" value="${esc(o)}" ${S.answers[i]===o?"checked":""}> ${esc(o)}</label>`).join("")}
+        </fieldset>`).join("")}
+        <div class="test-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="test-clear">${ic("rotate","ic-sm")} Kosongkan jawaban</button>
+          <button type="submit" class="btn btn-p" id="test-submit" ${answered<TOTAL_Q?"disabled":""}>Lihat hasil · <span id="test-count">${answered}</span>/${TOTAL_Q} dijawab</button>
+        </div>
+      </form>
+    </div>`;
+  }
+  const r=S.result, C=2*Math.PI*52;
+  const grade = r.score===12?["Sempurna — siap produksi.","Semua konsep inti kamu kuasai. Pertahankan disiplin checklist di setiap rilis."]
+    : r.score>=9?["Hampir siap.","Tinjau soal yang salah di bawah, lalu ulangi untuk memastikan pemahamanmu merata."]
+    : r.score>=6?["Perlu iterasi.","Kembali ke modul yang masih lemah, lalu coba assessment lagi."]
+    : ["Ulangi fondasi.","Baca modul Pemula dan Menengah terlebih dahulu — dasarnya menentukan semuanya."];
+  const wrongCount=QUESTIONS.filter((q,i)=>S.answers[i]!==q.o[0]).length;
+  const shown=QUESTIONS.map((q,i)=>({q,i})).filter(x=>S.filter==="all"||S.answers[x.i]!==x.q.o[0]);
+  return `
+  <div class="narrow">
+    <p class="eb">02 / EVALUASI</p><h1 class="sec-title">Hasil Assessment</h1>
+    <section class="results" role="status">
+      <div class="res-grid">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Skor ${r.score} dari ${TOTAL_Q}">
+            <circle class="ring-track" cx="60" cy="60" r="52"/>
+            <circle id="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C*(1-r.score/TOTAL_Q)}"/>
+          </svg>
+          <div class="ring-txt"><b id="score-num" data-target="${r.score}">0</b><span>dari ${TOTAL_Q}</span></div>
+        </div>
+        <div class="res-info">
+          <h2>${grade[0]}</h2><p>${grade[1]}</p>
+          <div class="res-meta"><span>${ic("clock")} Waktu ${fmtTime(r.elapsed)}</span><span>${ic("award")} Terbaik ${S.best.s}/${TOTAL_Q}</span>${r.newBest?`<span class="rec">Rekor baru</span>`:""}</div>
+          <div class="mod-bars">
+            ${MODULES.map((m,mi)=>`<div class="mbar"><span class="mbar-l">${m.level}</span><div class="bar"><i style="width:${r.per[mi]/4*100}%"></i></div><span class="mbar-n">${r.per[mi]}/4</span></div>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-p" data-action="test-retry">${ic("rotate","ic-sm")} Ulangi assessment</button>
+        <button class="btn btn-g" data-action="nav" data-view="path">Kembali ke jalur</button>
+      </div>
+    </section>
+    <div class="seg" role="group" aria-label="Filter tinjauan">
+      <button data-action="test-filter" data-f="all" class="${S.filter==="all"?"on":""}">Semua (${TOTAL_Q})</button>
+      <button data-action="test-filter" data-f="wrong" class="${S.filter==="wrong"?"on":""}">Salah saja (${wrongCount})</button>
+    </div>
+    ${shown.length===0?`<div class="all-good">${ic("check-circle")} Semua jawaban benar — tidak ada yang perlu ditinjau.</div>`:""}
+    ${shown.map(({q,i})=>{
+      const ok=S.answers[i]===q.o[0];
+      return `
+      <fieldset class="q-card">
+        <legend>${i+1}. ${q.q}</legend>
+        ${testOptions(i).map(o=>{
+          const isCorrect=o===q.o[0], isChosen=S.answers[i]===o;
+          return `<label class="opt ${isCorrect?"ok":isChosen?"bad":""}"><input type="radio" disabled ${isChosen?"checked":""}> ${esc(o)} ${isCorrect?ic("check"):isChosen?ic("x"):""}</label>`;
+        }).join("")}
+        <div class="q-feed"><strong class="${ok?"good":"bad"}">${ok?"Benar.":"Belum tepat."}</strong> Jawaban: ${esc(q.o[0])}. ${q.why}
+          ${ok?"":`<br><button class="btn btn-g btn-sm" data-action="open-lesson" data-m="${q.m}" data-l="${q.l}">${ic("book-open","ic-sm")} Buka pelajaran: ${MODULES[q.m].lessons[q.l].t}</button>`}
+        </div>
+      </fieldset>`;
+    }).join("")}
+  </div>`;
+}
+function updateTestMeta(){
+  const n=Object.keys(S.answers).length, c=$("#test-count"), b=$("#test-submit");
+  if(c) c.textContent=n; if(b) b.disabled=n<TOTAL_Q;
+}
+function startTimer(){
+  if(timerId) clearInterval(timerId);
+  const tick=()=>{ const el=$("#test-timer"); if(!el){ clearInterval(timerId); timerId=null; return; } el.textContent=fmtTime(Date.now()-S.startedAt); };
+  tick(); timerId=setInterval(tick,1000);
+}
+function submitTest(){
+  if(Object.keys(S.answers).length<TOTAL_Q) return;
+  const per=[0,0,0]; let score=0;
+  QUESTIONS.forEach((q,i)=>{ if(S.answers[i]===q.o[0]){ score++; per[q.m]++; } });
+  const elapsed=S.startedAt?Date.now()-S.startedAt:0;
+  const newBest=!S.best||score>S.best.s;
+  if(newBest){ S.best={s:score,t:Date.now()}; persist(); }
+  S.result={score,elapsed,per,newBest}; S.submitted=true; S.filter="all";
+  if(timerId){ clearInterval(timerId); timerId=null; }
+  render();
+}
+function animateResults(){
+  const fg=$("#ring-fg"), num=$("#score-num"); if(!fg||!num) return;
+  const target=+fg.dataset.target, score=+num.dataset.target;
+  if(reduced){ fg.style.strokeDashoffset=target; num.textContent=score; return; }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ fg.style.strokeDashoffset=target; }));
+  const t0=performance.now(), dur=950;
+  const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    num.textContent=Math.round(score*e); if(p<1) rafId=requestAnimationFrame(step); };
+  rafId=requestAnimationFrame(step);
+}
+
+/* ================= VIEW: LAB ================= */
+function buildPrompt(lab){
+  const g=GOALS[lab.goal]||GOALS.todo, lines=[TONES[lab.tone]||TONES.langsung];
+  lines.push("Tujuan: buat "+g.name.toLowerCase()+".");
+  lines.push("Fitur inti: "+g.core+".");
+  lines.push("Konteks: "+lab.platform+".");
+  if(lab.tech) lines.push("Batasan: tanpa dependensi eksternal, maksimal 250 baris, HTML semantik.");
+  if(lab.edge) lines.push("Tangani kasus batas: "+g.edge+".");
+  if(lab.accept) lines.push("Kriteria selesai: (1) alur utama berfungsi, (2) kasus batas ditangani dengan pesan yang jelas, (3) semua kontrol bisa dioperasikan dengan keyboard.");
+  if(lab.detail>=3) lines.push("Jelaskan struktur berkas sebelum menulis kode.");
+  if(lab.detail>=4) lines.push("Beri komentar singkat pada logika utama.");
+  if(lab.detail>=5) lines.push("Tutup dengan daftar uji manual untuk setiap fitur.");
+  if(lab.plan) lines.push("Sebelum menulis kode, ajukan rencana singkat dan tunggu konfirmasi saya.");
+  if(lab.extra.trim()) lines.push("Catatan tambahan: "+lab.extra.trim());
+  return lines.join("\n");
+}
+function labChecks(lab){
+  return [
+    {label:"Tujuan spesifik", ok:true},
+    {label:"Konteks platform", ok:true},
+    {label:"Kasus batas disebut", ok:!!lab.edge},
+    {label:"Kriteria penerimaan", ok:!!lab.accept},
+    {label:"Batasan teknis", ok:!!lab.tech},
+    {label:"Kedalaman instruksi", ok:lab.detail>=3}
+  ];
+}
+function viewLab(){
+  const L=S.lab;
+  const sw=(k,t,d)=>`<label class="sw-row"><span class="sw-txt"><b>${t}</b><small>${d}</small></span><span class="sw-wrap"><input type="checkbox" data-lab-toggle="${k}" ${L[k]?"checked":""}><span class="sw"></span></span></label>`;
+  return `
+  <div>
+    <p class="eb">03 / PRAKTIK</p>
+    <h1 class="sec-title">Lab Prompt</h1>
+    <p class="sec-sub" style="max-width:640px">Rakit prompt berkualitas secara langsung. Setiap kontrol mengubah pratinjau dan skor kejelasan — praktik nyata dari pelajaran “Menulis prompt yang jelas”.</p>
+    <div class="lab-grid">
+      <div class="lab-panel">
+        <div class="lab-group">
+          <label class="lab-label" for="lab-goal">Tujuan aplikasi</label>
+          <select id="lab-goal" data-lab="goal">${Object.keys(GOALS).map(k=>`<option value="${k}" ${L.goal===k?"selected":""}>${GOALS[k].name}</option>`).join("")}</select>
+        </div>
+        <div class="lab-group">
+          <label class="lab-label" for="lab-platform">Konteks platform</label>
+          <select id="lab-platform" data-lab="platform">${PLATFORMS.map(p=>`<option value="${esc(p)}" ${L.platform===p?"selected":""}>${p}</option>`).join("")}</select>
+        </div>
+        <div class="lab-group">
+          <div class="range-row"><label class="lab-label" for="lab-detail" style="margin:0">Tingkat detail</label><span id="lab-detail-val">${DETAIL_LABELS[L.detail-1]}</span></div>
+          <input type="range" id="lab-detail" data-lab="detail" min="1" max="5" step="1" value="${L.detail}">
+        </div>
+        <div class="lab-group">
+          <label class="lab-label" for="lab-tone">Nada instruksi</label>
+          <select id="lab-tone" data-lab="tone">${Object.keys(TONES).map(t=>`<option value="${t}" ${L.tone===t?"selected":""}>${t[0].toUpperCase()+t.slice(1)}</option>`).join("")}</select>
+        </div>
+        <div class="lab-group">
+          ${sw("edge","Kasus batas","Input kosong, ekstrem, dan ganda")}
+          ${sw("accept","Kriteria penerimaan","Definisi 'selesai' yang terukur")}
+          ${sw("tech","Batasan teknis","Tanpa dependensi, batas ukuran")}
+          ${sw("plan","Rencana dulu","AI mengajukan rencana sebelum kode")}
+        </div>
+        <div class="lab-group">
+          <label class="lab-label" for="lab-extra">Konteks tambahan (opsional)</label>
+          <textarea id="lab-extra" data-lab="extra" rows="3" placeholder="mis. target pengguna: pelajar SMA, dipakai satu tangan">${esc(L.extra)}</textarea>
+        </div>
+      </div>
+      <div class="lab-panel lab-out">
+        <div class="lab-out-head">
+          <h2>${ic("file-code")} Pratinjau prompt</h2>
+          <div class="lab-score"><span id="lab-score">0</span><span id="lab-grade"></span></div>
+        </div>
+        <div class="bar"><i id="lab-bar" style="width:0%"></i></div>
+        <pre id="lab-preview"></pre>
+        <div class="lab-checks" id="lab-checks"></div>
+        <div class="lab-actions">
+          <button class="btn btn-p btn-sm" data-action="copy" data-copy="prompt">${ic("copy","ic-sm")} Salin prompt</button>
+          <button class="btn btn-g btn-sm" data-action="lab-random">${ic("shuffle","ic-sm")} Acak contoh</button>
+          <button class="btn btn-ghost btn-sm" data-action="lab-reset">${ic("rotate","ic-sm")} Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function updateLab(){
+  const pre=$("#lab-preview"); if(!pre) return;
+  const checks=labChecks(S.lab), passed=checks.filter(c=>c.ok).length;
+  const score=Math.round(passed/checks.length*100);
+  pre.textContent=buildPrompt(S.lab);
+  $("#lab-bar").style.width=score+"%";
+  $("#lab-score").textContent=score;
+  const g=$("#lab-grade");
+  g.textContent=score>=84?"Siap dipakai":score>=50?"Cukup jelas":"Masih ambigu";
+  g.style.color=score>=84?"var(--lime)":score>=50?"var(--warn)":"var(--bad)";
+  $("#lab-checks").innerHTML=checks.map(c=>`<div class="lcheck ${c.ok?"":"off"}">${ic(c.ok?"check":"x")}<span>${c.label}</span></div>`).join("");
+  const dv=$("#lab-detail-val"); if(dv) dv.textContent=DETAIL_LABELS[S.lab.detail-1];
+}
+
+/* ================= VIEW: GLOSSARY ================= */
+function viewGloss(){
+  return `
+  <div class="narrow">
+    <p class="eb">04 / REFERENSI</p>
+    <h1 class="sec-title">Glosarium</h1>
+    <p class="sec-sub">Lima belas istilah inti yang muncul di sepanjang jalur. Cari, pahami, lalu lompat ke pelajaran terkait.</p>
+    <div class="gloss-tools">
+      <input type="search" id="gsearch" placeholder="Cari istilah… (mis. state, regresi)" value="${esc(S.gq)}" aria-label="Cari istilah">
+      <span id="gloss-count"></span>
+    </div>
+    <div class="gloss-list" id="gloss-list"></div>
+  </div>`;
+}
+function renderGlossList(){
+  const list=$("#gloss-list"); if(!list) return;
+  const q=S.gq.trim().toLowerCase();
+  const rows=GLOSSARY.filter(g=>!q||g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q));
+  $("#gloss-count").textContent=rows.length+" istilah";
+  list.innerHTML=rows.length?rows.map(g=>`
+    <div class="g-row">
+      <div class="g-term">${g.t}</div>
+      <p class="g-def">${g.d}</p>
+      <button class="g-link" data-action="open-lesson" data-m="${g.m}" data-l="${g.l}">Pelajaran: ${MODULES[g.m].lessons[g.l].t} ${ic("arrow-up-right")}</button>
+    </div>`).join("")
+    :`<div class="g-empty">${ic("alert")} Tidak ada istilah yang cocok dengan “${esc(S.gq)}”.</div>`;
+}
+
+/* ================= ACTIONS ================= */
+function openLesson(m,l){ S.m=m; S.l=l; S.view="lesson"; render(); }
+function copyText(text){
+  const done=()=>toast("Disalin ke clipboard");
+  const fail=()=>toast("Gagal menyalin — salin manual dari pratinjau","alert");
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fallback()); }
+  else fallback();
+  function fallback(){ try{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); ok?done():fail(); }catch(e){ fail(); } }
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-action]"); if(!t) return;
+  const a=t.dataset.action;
+  switch(a){
+    case "nav": S.view=t.dataset.view; S.confirmReset=false; render(); break;
+    case "open-lesson": openLesson(+t.dataset.m,+t.dataset.l); break;
+    case "start-next": { const n=nextUndone(); if(n) openLesson(n.m,n.l); else { S.view="test"; render(); } break; }
+    case "scroll-curr": { const el=$("#kurikulum"); if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth"}); break; }
+    case "cp-check": {
+      const les=MODULES[S.m].lessons[S.l], q=QUESTIONS[les.cp], k=key();
+      if(!S.cpSel[k]) break;
+      if(S.cpSel[k]===q.o[0]){ S.cp[k]=true; persist(); toast("Checkpoint lulus"); }
+      else S.cpTried[k]=true;
+      render(true); break;
+    }
+    case "complete-lesson": {
+      const k=key();
+      if(!S.cp[k]&&!S.done.includes(k)) break;
+      if(!S.done.includes(k)){ S.done.push(k); persist(); toast("Pelajaran selesai"); }
+      if(S.l===0) openLesson(S.m,1);
+      else if(S.m<2) openLesson(S.m+1,0);
+      else { S.view="path"; render(); if(S.done.length===TOTAL_LESSONS) toast("Jalur selesai — coba assessment","award"); }
+      break;
+    }
+    case "test-retry": S.answers={}; S.submitted=false; S.attempt++; S.startedAt=null; S.elapsed=0; S.filter="all"; S.result=null; render(); break;
+    case "test-clear": S.answers={}; S.startedAt=null; if(timerId){clearInterval(timerId);timerId=null;} render(true); break;
+    case "test-filter": S.filter=t.dataset.f; render(true); break;
+    case "copy": copyText(t.dataset.copy==="prompt"?buildPrompt(S.lab):MODULES[S.m].lessons[S.l].ex.code); break;
+    case "lab-random": {
+      const gk=Object.keys(GOALS), rnd=arr=>arr[Math.floor(Math.random()*arr.length)];
+      S.lab={ goal:rnd(gk), platform:rnd(PLATFORMS), detail:1+Math.floor(Math.random()*5), tone:rnd(Object.keys(TONES)),
+        edge:Math.random()>.3, accept:Math.random()>.3, tech:Math.random()>.5, plan:Math.random()>.6, extra:"" };
+      persist(); render(true); toast("Contoh diacak","shuffle"); break;
+    }
+    case "lab-reset": S.lab=Object.assign({},LAB_DEFAULT); persist(); render(true); break;
+    case "reset-progress": S.confirmReset=true; render(true); break;
+    case "reset-cancel": S.confirmReset=false; render(true); break;
+    case "reset-confirm": S.done=[]; S.cp={}; S.cpSel={}; S.cpTried={}; S.release=[]; S.confirmReset=false; persist(); render(true); toast("Progres direset","rotate"); break;
+  }
+});
+
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.lab){ S.lab[t.dataset.lab]=t.type==="range"?+t.value:t.value; persist(); updateLab(); }
+  else if(t.dataset.labToggle){ S.lab[t.dataset.labToggle]=t.checked; persist(); updateLab(); }
+  else if(t.id==="gsearch"){ S.gq=t.value; renderGlossList(); }
+  else if(t.dataset.release!==undefined){
+    const i=+t.dataset.release, idx=S.release.indexOf(i);
+    if(t.checked&&idx<0) S.release.push(i); else if(!t.checked&&idx>=0) S.release.splice(idx,1);
+    persist();
+    t.closest(".rel-opt").classList.toggle("checked",t.checked);
+    const c=$("#release-count"), b=$("#release-bar");
+    if(c) c.textContent=S.release.length+"/"+RELEASE_ITEMS.length+" siap";
+    if(b) b.style.width=(S.release.length/RELEASE_ITEMS.length*100)+"%";
+    if(S.release.length===RELEASE_ITEMS.length) toast("Checklist rilis lengkap — siap rilis","check-circle");
+  }
+});
+
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.name==="cp"){ S.cpSel[key()]=t.value; const b=$("#cp-check"); if(b) b.disabled=false; }
+  else if(t.name&&/^q\d+$/.test(t.name)){
+    S.answers[+t.name.slice(1)]=t.value;
+    if(!S.startedAt){ S.startedAt=Date.now(); startTimer(); }
+    updateTestMeta();
+  }
+});
+
+document.addEventListener("submit",e=>{ if(e.target.id==="test-form"){ e.preventDefault(); submitTest(); } });
+
+/* ================= INIT ================= */
+render();
+</script>
+</body>
+</html>
