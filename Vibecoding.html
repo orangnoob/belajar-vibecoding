@@ -312,6 +312,51 @@ noscript{display:block;padding:40px 20px;text-align:center;color:var(--warn)}
   [data-reveal]{opacity:1;transform:none}
   .art-line{stroke-dashoffset:0}
 }
+/* ============ MOBILE APP NAVIGATION ============ */
+.mobile-bottom-nav,.mobile-fab,.mobile-sheet{display:none}
+@media(max-width:760px){
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.hdr-in{min-height:58px;padding:8px 0;flex-wrap:nowrap}
+.hdr-right{margin-left:auto;gap:0}.hdr-right nav{display:none}
+.brand{font-size:1.05rem}.brand-mark{width:32px;height:32px}
+main{padding:18px 0 36px;min-height:calc(100dvh - 150px)}
+.wrap{padding-left:16px;padding-right:16px}
+.hero{border-radius:16px;padding:26px 21px}.hero h1{font-size:clamp(2.15rem,10vw,3rem)}
+.hero-cta{gap:9px}.hero-cta .btn{flex:1}
+.prog,.banner,.band{padding:17px;border-radius:14px}.curr{margin-top:32px}
+.mods{gap:12px}.mod{padding:18px}.lesson{padding:20px 17px;border-radius:16px}
+.lesson-nav{gap:8px}.lesson-nav .btn{flex:1}
+.lab-grid{gap:12px}.lab-panel{padding:17px}.lab-out{position:static}
+.q-card{padding:17px 15px}.results{padding:20px 17px}
+.res-grid{gap:18px}.res-info{min-width:0}
+.test-actions{align-items:stretch}.test-actions .btn{flex:1}
+.mobile-bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;position:fixed;z-index:80;left:0;right:0;bottom:0;min-height:66px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(20,24,20,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mobile-nav-item{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;color:var(--tx3);font-size:.67rem;font-weight:600;line-height:1.1}
+.mobile-nav-item .ic{width:19px;height:19px}.mobile-nav-item.on{color:var(--lime)}
+.mobile-nav-item.on:before{content:"";position:absolute;width:26px;height:3px;border-radius:3px;background:var(--lime);transform:translateY(-24px)}
+.mobile-fab{display:grid;place-items:center;position:fixed;z-index:82;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px;background:var(--lime);color:var(--lime-ink);box-shadow:0 8px 24px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.18)}
+.mobile-fab .ic{width:23px;height:23px;stroke-width:2.2}.mobile-fab:active{transform:scale(.96)}
+.mobile-sheet{display:block;position:fixed;inset:0;z-index:100;visibility:hidden;pointer-events:none;background:rgba(0,0,0,0);transition:background .22s,visibility .22s}
+.mobile-sheet.open{visibility:visible;pointer-events:auto;background:rgba(0,0,0,.58)}
+.mobile-sheet-backdrop{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+.mobile-sheet-panel{position:absolute;left:0;right:0;bottom:0;max-height:min(78dvh,680px);overflow-y:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;transform:translateY(30px);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.mobile-sheet.open .mobile-sheet-panel{transform:translateY(0)}
+.mobile-sheet-handle{width:42px;height:4px;margin:2px auto 17px;border-radius:4px;background:#596354}
+.mobile-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.mobile-sheet-head h2{font-size:1.15rem}
+.mobile-sheet-close{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--s2);color:var(--tx2)}
+.mobile-sheet-caption{font-size:.72rem;color:var(--tx3);font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 8px}
+.mobile-sheet-link{width:100%;display:flex;align-items:center;gap:13px;text-align:left;min-height:58px;padding:8px 10px;border-radius:12px;color:var(--tx2)}
+.mobile-sheet-link:active{background:var(--s2)}.mobile-sheet-link .ic{width:21px;height:21px;color:var(--lime)}
+.mobile-sheet-link span{flex:1}.mobile-sheet-link b{display:block;font-size:.9rem;color:var(--tx)}
+.mobile-sheet-link small{display:block;font-size:.74rem;color:var(--tx3);margin-top:1px}
+.mobile-sheet-next{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:14px;background:#25321d;border:1px solid #3a4b2c}
+.mobile-sheet-next .ic{color:var(--lime);width:22px;height:22px}.mobile-sheet-next div{flex:1;min-width:0}
+.mobile-sheet-next b{display:block;font-size:.86rem}.mobile-sheet-next small{display:block;color:var(--tx3);font-size:.73rem}
+.mobile-sheet-next .btn{min-height:38px;padding:0 12px;font-size:.78rem}
+footer{padding-bottom:20px}
+}
+@media(min-width:761px){.mobile-bottom-nav,.mobile-fab,.mobile-sheet{display:none!important}}
 </style>
 </head>
 <body>
@@ -375,6 +420,25 @@ noscript{display:block;padding:40px 20px;text-align:center;color:var(--warn)}
   </div>
 </footer>
 
+
+<nav class="mobile-bottom-nav" aria-label="Navigasi mobile">
+<button class="mobile-nav-item" data-action="nav" data-view="path" data-mobile-tab="path" aria-label="Jalur belajar"><svg class="ic"><use href="#i-book-open"/></svg><span>Jalur</span></button>
+<button class="mobile-nav-item" data-action="nav" data-view="test" data-mobile-tab="test" aria-label="Assessment"><svg class="ic"><use href="#i-gauge"/></svg><span>Tes</span></button>
+<button class="mobile-nav-item" data-action="nav" data-view="lab" data-mobile-tab="lab" aria-label="Lab Prompt"><svg class="ic"><use href="#i-flask"/></svg><span>Lab</span></button>
+<button class="mobile-nav-item" data-action="nav" data-view="gloss" data-mobile-tab="gloss" aria-label="Glosarium"><svg class="ic"><use href="#i-book-marked"/></svg><span>Istilah</span></button>
+</nav>
+<button class="mobile-fab" id="mobile-menu-toggle" type="button" aria-label="Buka menu cepat" aria-expanded="false"><svg class="ic"><use href="#i-plus"/></svg></button>
+<div class="mobile-sheet" id="mobile-sheet" aria-hidden="true">
+<button class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" aria-label="Tutup menu"></button>
+<section class="mobile-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title">
+<div class="mobile-sheet-handle"></div><div class="mobile-sheet-head"><h2 id="mobile-sheet-title">Menu Vibe Academy</h2><button class="mobile-sheet-close" id="mobile-sheet-close" type="button" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+<p class="mobile-sheet-caption">Navigasi</p>
+<button class="mobile-sheet-link" data-action="nav" data-view="path"><svg class="ic"><use href="#i-book-open"/></svg><span><b>Jalur Belajar</b><small>Materi dan progres 6 pelajaran</small></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+<button class="mobile-sheet-link" data-action="nav" data-view="test"><svg class="ic"><use href="#i-gauge"/></svg><span><b>Assessment</b><small>Uji pemahaman dengan 12 soal</small></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+<button class="mobile-sheet-link" data-action="nav" data-view="lab"><svg class="ic"><use href="#i-flask"/></svg><span><b>Lab Prompt</b><small>Susun dan evaluasi prompt AI</small></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+<button class="mobile-sheet-link" data-action="nav" data-view="gloss"><svg class="ic"><use href="#i-book-marked"/></svg><span><b>Glosarium</b><small>Referensi istilah penting</small></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+<div class="mobile-sheet-next"><svg class="ic"><use href="#i-play-circle"/></svg><div><b>Lanjutkan belajar</b><small id="mobile-next-label">Buka pelajaran berikutnya</small></div><button class="btn btn-p" data-action="start-next">Lanjut</button></div>
+</section></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>Vibe Academy membutuhkan JavaScript untuk menjalankan pelajaran, lab, dan assessment.</noscript>
 
@@ -544,6 +608,7 @@ function render(preserveScroll){
   main.innerHTML = S.view==="path"?viewPath() : S.view==="lesson"?viewLesson() : S.view==="test"?viewTest() : S.view==="lab"?viewLab() : viewGloss();
   main.classList.remove("enter"); void main.offsetWidth; main.classList.add("enter");
 
+  syncMobileNavigation();
   if(S.view==="path") initReveal();
   if(S.view==="lab") updateLab();
   if(S.view==="test"){ if(S.submitted) animateResults(); else { updateTestMeta(); if(S.startedAt) startTimer(); } }
@@ -1033,6 +1098,36 @@ document.addEventListener("change",e=>{
 
 document.addEventListener("submit",e=>{ if(e.target.id==="test-form"){ e.preventDefault(); submitTest(); } });
 
+
+/* ================= MOBILE APP SHELL ================= */
+function syncMobileNavigation(){
+document.querySelectorAll("[data-mobile-tab]").forEach(function(button){
+var active=button.dataset.mobileTab===(S.view==="lesson"?"path":S.view);
+button.classList.toggle("on",active);
+if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+});
+var next=document.getElementById("mobile-next-label");
+if(next){var n=nextUndone();next.textContent=n?MODULES[n.m].lessons[n.l].t:"Semua pelajaran selesai — mulai assessment";}
+}
+function closeMobileSheet(){
+var sheet=document.getElementById("mobile-sheet"),toggle=document.getElementById("mobile-menu-toggle");
+if(sheet){sheet.classList.remove("open");sheet.setAttribute("aria-hidden","true");}
+if(toggle)toggle.setAttribute("aria-expanded","false");
+}
+(function initMobileShell(){
+var toggle=document.getElementById("mobile-menu-toggle"),sheet=document.getElementById("mobile-sheet");
+if(!toggle||!sheet)return;
+toggle.addEventListener("click",function(){
+var open=!sheet.classList.contains("open");sheet.classList.toggle("open",open);
+sheet.setAttribute("aria-hidden",String(!open));toggle.setAttribute("aria-expanded",String(open));
+if(open){var close=document.getElementById("mobile-sheet-close");if(close)close.focus();}
+});
+["mobile-sheet-close","mobile-sheet-backdrop"].forEach(function(id){
+var el=document.getElementById(id);if(el)el.addEventListener("click",closeMobileSheet);
+});
+sheet.querySelectorAll("[data-action]").forEach(function(el){el.addEventListener("click",closeMobileSheet);});
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMobileSheet();});
+})();
 /* ================= INIT ================= */
 render();
 </script>
