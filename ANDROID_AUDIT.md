@@ -18,9 +18,9 @@ The source currently defines:
 
 ## Android integration decisions
 
-- Kotlin `ComponentActivity` hosts a local WebView asset. This preserves the existing HTML/CSS/JavaScript rather than reimplementing features in native UI.
-- JavaScript, DOM storage, and WebView database storage are enabled for the existing interactive app and its local progress storage.
-- HTTP(S) navigation initiated by the user is handed to an external browser; the bundled local site stays inside the app.
+- Kotlin `ComponentActivity` hosts the original HTML through AndroidX `WebViewAssetLoader` at a secure local HTTPS origin. This preserves the existing HTML/CSS/JavaScript rather than reimplementing features in native UI.
+- JavaScript and DOM storage are enabled for the existing interactive app. The secure local HTTPS origin also supports browser APIs that require a secure context, including the Clipboard API.
+- HTTP(S) navigation outside the reserved local asset host is handed to an external browser; the bundled local site stays inside the app. Direct file/content access from WebView is disabled.
 - The app requests INTERNET for the existing Google Fonts resources. Core learning content is bundled locally and loads without a web server.
 - The source HTML is not rewritten as part of this conversion.
 

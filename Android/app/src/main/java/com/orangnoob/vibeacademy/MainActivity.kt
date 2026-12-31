@@ -11,13 +11,15 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
-import androidx.activity.OnBackPressedCallback
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
+import androidx.webkit.WebViewAssetLoader
 
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
+    private lateinit var assetLoader: WebViewAssetLoader
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -29,14 +31,18 @@ class MainActivity : ComponentActivity() {
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = 0
 
+        assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
         webView = WebView(this).apply {
             setBackgroundColor(Color.rgb(15, 18, 16))
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
                 databaseEnabled = true
-                allowFileAccess = true
-                allowContentAccess = true
+                allowFileAccess = false
+                allowContentAccess = false
                 javaScriptCanOpenWindowsAutomatically = false
                 setSupportMultipleWindows(false)
                 builtInZoomControls = false
@@ -45,13 +51,18 @@ class MainActivity : ComponentActivity() {
             }
             webChromeClient = WebChromeClient()
             webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(
+                    view: WebView?,
+                    request: WebResourceRequest
+                ) = assetLoader.shouldInterceptRequest(request.url)
+
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
                     request: WebResourceRequest
                 ): Boolean {
                     val uri = request.url
+                    if (uri.host == ASSET_HOST) return false
                     return when (uri.scheme) {
-                        "file", "about", "data", "blob" -> false
                         "https", "http" -> {
                             openExternalLink(uri)
                             true
@@ -74,7 +85,7 @@ class MainActivity : ComponentActivity() {
 
         setContentView(webView)
         if (savedInstanceState == null) {
-            webView.loadUrl("file:///android_asset/index.html")
+            webView.loadUrl(START_URL)
         } else {
             webView.restoreState(savedInstanceState)
         }
@@ -113,5 +124,10 @@ class MainActivity : ComponentActivity() {
             }
         }
         super.onDestroy()
+    }
+
+    private companion object {
+        const val ASSET_HOST = "appassets.androidplatform.net"
+        const val START_URL = "https://appassets.androidplatform.net/assets/index.html"
     }
 }

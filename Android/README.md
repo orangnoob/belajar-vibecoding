@@ -4,9 +4,9 @@ Android host app for the original Vibe Academy learning website.
 
 ## Architecture
 
-- Kotlin Android Activity hosts the original website in a local WebView asset.
+- Kotlin Android Activity hosts the original website through AndroidX WebViewAssetLoader on a secure local HTTPS origin.
 - The source HTML, CSS, and JavaScript are kept together and copied without feature rewrites.
-- WebView DOM storage is enabled so website progress stored with browser storage remains persistent.
+- WebView DOM storage is enabled on a secure local HTTPS origin so localStorage progress and secure-context browser APIs such as clipboard remain available.
 - External HTTP(S) links open in the user's browser; local website navigation remains inside the app.
 
 ## Build
