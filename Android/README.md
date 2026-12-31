@@ -31,3 +31,7 @@ The release variant is currently signed with the standard debug signing config f
 ## Original website
 
 The original `Vibecoding.html` is copied to `app/src/main/assets/index.html`. Keep the root website file as the source of truth and copy it to that asset path whenever the website changes.
+
+
+## CI trigger
+Changes under this Android project are verified by the repository GitHub Actions workflow.
