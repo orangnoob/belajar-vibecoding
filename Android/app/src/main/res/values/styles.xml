@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VibeAcademy" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#CAFF70</item>
+        <item name="android:statusBarColor">#0F1210</item>
+        <item name="android:navigationBarColor">#0F1210</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#0F1210</item>
+    </style>
+
+    <style name="Theme.VibeAcademy.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0F1210</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.VibeAcademy</item>
+    </style>
+</resources>

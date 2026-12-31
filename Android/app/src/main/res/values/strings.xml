@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vibe Academy</string>
+    <string name="download_unavailable">Unduhan tidak tersedia untuk tautan ini.</string>
+    <string name="no_browser">Tidak ada aplikasi browser yang tersedia.</string>
+</resources>
